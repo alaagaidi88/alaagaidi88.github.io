@@ -18,7 +18,7 @@
 <div class="actions"><a class="btn primary" href="#projects">View projects <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="btn" download href="Alaa-Gaidi-CV.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CV</a></div>
 <canvas aria-hidden="true"></canvas>
 </section>
-<section id="projects"><div class="row"><h2>Selected projects<b>.</b></h2><a class="social" aria-label="GitHub profile" href="https://github.com/alaagaidi88">All on GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="grid"></div></section>
+<section id="projects"><div class="row"><h2>Selected projects<b>.</b></h2><a class="social" aria-label="GitHub profile" href="https://github.com/alaagaidi88">All on GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><p style="margin:-10px 0 32px">Try each project with sample data in your browser. Bookings, orders and support tickets are simulated.</p><div class="grid"></div></section>
 <section id="skills"><div class="row"><h2>Technical skills<b>.</b></h2></div></section>
 <section id="contact"><h2>Let’s work together<b>.</b></h2><p>Interested in my work or have a project in mind? Reach out on LinkedIn.</p><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/alaa-gaidi-859b97318/">LinkedIn ↗</a><a class="btn" href="https://github.com/alaagaidi88">GitHub ↗</a></div></section>
 </main><footer>© 2026 Alaa Gaidi<a href="#top">Back to top ↑</a></footer>
@@ -31,8 +31,8 @@ for(const [name,repo,img,desc,stack] of [
 ['Tunisie Telecom','tunisie-telecom-reclamations','dashboard','An academic support portal where customers report faults, admins assign technicians and customers rate the resolution.','PHP|PDO|MariaDB|JavaScript'],
 ['DRIP ZONE','drip-zone','storefront','A streetwear shop with size selection, a persistent session cart and stock checks at checkout for cash-on-delivery orders.','PHP|JavaScript|MariaDB|CSS']]){
 const link='https://github.com/alaagaidi88/'+repo;
-const demo=repo==='glow-perfumes'?'<a class="btn primary" style="margin-top:22px" href="https://alaagaidi88.github.io/glow-perfumes/">Try live demo ↗</a>':'';
-document.querySelector('.grid').insertAdjacentHTML('beforeend','<article><a class="preview" href="'+link+'"><img src="'+img+'.png" alt="'+name+' project on GitHub"></a><h3><a href="'+link+'">'+name+'<em>↗</em></a></h3><p>'+desc+'</p>'+tags(stack)+demo+'</article>')}
+const demo='<a class="btn primary" style="margin-top:22px" href="/'+repo+'/">Live Demo ↗</a>';
+document.querySelector('.grid').insertAdjacentHTML('beforeend','<article><a class="preview" href="/'+repo+'/"><img src="'+img+'.png" alt="'+name+' live demo"></a><h3><a href="'+link+'">'+name+'<em>↗</em></a></h3><p>'+desc+'</p>'+tags(stack)+demo+'</article>')}
 for(const [name,list] of [['Backend','Java|Spring Boot|C#|ASP.NET Core|PHP|REST APIs'],['Frontend','Angular|TypeScript|React|JavaScript|HTML|CSS'],['Databases','MySQL|MariaDB|SQLite'],['Tools & testing','Playwright|Git|GitHub Actions|Postman|Python|Linux']])document.querySelector('#skills').insertAdjacentHTML('beforeend','<div class="skill"><h3>'+name+'</h3>'+tags(list)+'</div>')
 </script>
 <script src="knot.js"></script>

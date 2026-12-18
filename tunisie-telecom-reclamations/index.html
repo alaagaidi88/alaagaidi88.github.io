@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réclamations & interventions · Démo académique</title><link rel="stylesheet" href="style.css">
+<style>
+.main-col{min-width:0}.topbar{height:auto;flex-wrap:wrap;gap:12px;padding:18px 24px}.topbar select{width:auto}.card{margin:20px 0;overflow-wrap:anywhere}.card h2{margin-bottom:16px;font-size:1.15rem}.card p{margin:10px 0}.btn{margin:4px 0}.stats-grid{grid-template-columns:repeat(4,1fr)}.sidebar button{width:100%}form{max-width:580px}.demo{color:#315370;font-size:13px}.nav-link{cursor:pointer}.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tools select{width:auto}.sidebar h2{line-height:1.4;margin-bottom:26px}.main-col .content{max-width:1380px;width:100%}
+@media(max-width:900px){.stats-grid{grid-template-columns:1fr 1fr}.content{padding:14px!important}.topbar{position:static}.card{padding:14px}.main-col{width:100vw}.stat-card{padding:12px}.stat-card .stat-value{font-size:1.5rem}}
+</style>
+<div class="app-shell"><aside class="sidebar"><h2>Tunisie Telecom<br>Réclamations</h2><nav><div class="nav-section-label">Espaces de démonstration</div><a class="nav-link" href="#admin"><span class="dot"></span>Administration</a><a class="nav-link" href="#client"><span class="dot"></span>Client</a><a class="nav-link" href="#tech"><span class="dot"></span>Technicien</a></nav><div class="sidebar-footer">Projet académique indépendant</div></aside>
+<div class="main-col"><header class="topbar"><h1>Tableau de bord</h1><select aria-label="Espace" id="role"><option value="admin">Administration</option><option value="client">Client</option><option value="tech">Technicien</option></select></header>
+<main class="content"><p class="demo">Démo académique indépendante · Données fictives dans cet onglet. Aucun signalement réel.</p><div id="panel"></div><button id="reset" class="btn btn-outline btn-sm">Réinitialiser la démo</button></main></div></div>
+<script>
+const role=document.querySelector('#role'),panel=document.querySelector('#panel'),key='support:demo';
+const labels=['Nouveau','Affecté','En intervention','Résolu','Clôturé'],colors=['orange','blue','purple','teal','green'];
+const initial=[['Fibre','Voyant rouge sur le boîtier',0],['Internet','Déconnexions fréquentes',1],['Téléphonie','Ligne fixe indisponible',2],['Réseau','Couverture réduite',3],['Fibre','Débit réduit',4]].map(([type,detail,status],i)=>({type,detail,status,id:105-i,rating:i===4?5:0,priority:'Normale'}));
+let rows=JSON.parse(sessionStorage.getItem(key)||'null')||structuredClone(initial);
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function save(){sessionStorage.setItem(key,JSON.stringify(rows));render()}
+function action(r){
+ const button=t=>'<button class="btn btn-primary btn-sm" data-id="'+r.id+'">'+t+'</button>';
+ if(role.value==='admin'&&!r.status)return '<select aria-label="Priorité"><option>Normale</option><option>Urgente</option></select>'+button('Affecter à Sami');
+ if(role.value==='tech'&&r.status===1)return button('Démarrer');
+ if(role.value==='tech'&&r.status===2)return button('Marquer résolu');
+ if(role.value==='client'&&r.status===3)return '<select aria-label="Satisfaction">'+[5,4,3,2,1].map(n=>'<option value="'+n+'">'+n+'/5</option>').join('')+'</select>'+button('Confirmer et noter');
+ return r.rating?r.rating+'/5':['En attente d’affectation','Technicien affecté','Intervention en cours','Confirmation client'][r.status]
+}
+function render(){
+ role.value=['admin','client','tech'].includes(location.hash.slice(1))?location.hash.slice(1):'admin';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+role.value));
+ document.querySelector('h1').textContent={admin:'Tableau de bord',client:'Mes réclamations',tech:'Mes interventions'}[role.value];
+ const closed=rows.filter(x=>x.status===4),stats=[['Réclamations',rows.length],['Tickets ouverts',rows.length-closed.length],['Clôturés',closed.length],['Satisfaction',closed.length?Math.round(100*closed.filter(x=>x.rating>=4).length/closed.length)+'%':'—']];
+ const list=role.value==='tech'?rows.filter(x=>x.status>0):rows;
+ panel.innerHTML='<div class="stats-grid">'+stats.map(([t,n])=>'<div class="stat-card spectrum-top"><div class="stat-label">'+t+'</div><div class="stat-value">'+n+'</div></div>').join('')+'</div>'+
+ (role.value==='client'?'<form class="card"><h2>Signaler une panne fictive</h2><div class="form-group"><label for="type">Service</label><select id="type"><option>Fibre</option><option>Internet</option><option>Réseau</option><option>Téléphonie</option></select></div><div class="form-group"><label for="detail">Incident</label><select id="detail"><option>Service indisponible</option><option>Coupures fréquentes</option><option>Qualité réduite</option></select></div><button class="btn btn-primary">Créer la réclamation</button></form>':'')+
+ '<section class="card"><h2>Suivi des tickets</h2><p>Parcours à tester : Client → Administration → Technicien → Client</p><div class="table-wrap"><table><thead><tr><th>Référence</th><th>Incident</th><th>Priorité</th><th>État</th><th>Action</th></tr></thead><tbody>'+list.map(r=>'<tr><td>TT-'+r.id+'</td><td><b>'+esc(r.type)+'</b><br>'+esc(r.detail)+'</td><td>'+esc(r.priority)+'</td><td><span class="badge badge-'+colors[r.status]+'">'+labels[r.status]+'</span></td><td><div class="tools">'+action(r)+'</div></td></tr>').join('')+'</tbody></table></div></section>'
+}
+role.onchange=()=>location.hash=role.value;
+window.onhashchange=render;
+panel.onsubmit=e=>{e.preventDefault();rows.unshift({id:rows[0].id+1,status:0,priority:'Normale',type:panel.querySelector('#type').value,detail:panel.querySelector('#detail').value});save()};
+panel.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const r=rows.find(x=>x.id===+b.dataset.id);if(!r.status)r.priority=b.previousElementSibling.value;if(r.status===3)r.rating=Number(b.previousElementSibling.value);r.status++;save()};
+document.querySelector('#reset').onclick=()=>{rows=structuredClone(initial);save()};render()
+</script></html>
