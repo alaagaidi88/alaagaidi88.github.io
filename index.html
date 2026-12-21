@@ -7,8 +7,19 @@
 @media(max-width:760px){header{height:70px}nav{gap:17px;font-size:14px}header .btn{padding:9px 12px}nav a:last-child{display:none}.hero{padding:56px 0 0}.hero p{max-width:100%;font-size:16px}canvas{position:relative;width:100%;right:0;height:auto;aspect-ratio:1.2;display:block;margin:12px auto}h1{font-size:15vw}.role{font-size:7vw}.grid,.skill{grid-template-columns:1fr;gap:30px}.skill{gap:15px}.btn{padding:13px 16px;font-size:14px}.actions{gap:10px}section:not(.hero){padding:40px 0}.row .social{font-size:0;gap:0}.social svg{width:22px;height:22px}.row{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:761px){article:first-child{grid-column:1/-1;display:grid;grid-template-columns:56% 1fr;column-gap:4%;align-content:center}article:first-child .preview{grid-row:1/6}article:first-child .btn{justify-self:start;align-self:start}article:first-child .tags{align-self:start}article:first-child h3{align-self:end}}
+
+.history{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.history article{border-top:2px solid var(--accent);padding:26px 0 0}
+.history h3{margin:15px 0 7px}
+.history p{margin-top:15px}
+.record{display:grid;grid-template-columns:40% 1fr auto;align-items:baseline;gap:18px;padding:19px 0;border-top:1px solid var(--line)}
+.record strong{font-size:18px}
+.record small{color:var(--accent);font:14px Consolas,monospace}
+@media(max-width:940px){nav{gap:14px}nav a[href="#certifications"]{display:none}}
+@media(max-width:760px){.history,.record{grid-template-columns:1fr}.record{gap:6px}nav a[href="#skills"]{display:none}}
+@media(max-width:440px){nav a[href="#projects"]{display:none}}
 </style>
-<header id="top"><a class="logo" href="#top" aria-label="Alaa Gaidi">AG<b>.</b></a><nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn" href="Alaa-Gaidi-CV.pdf" target="_blank">View CV <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+<header id="top"><a class="logo" href="#top" aria-label="Alaa Gaidi">AG<b>.</b></a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn" href="Alaa-Gaidi-CV.pdf" target="_blank">View CV <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
 <main>
 <section class="hero">
 <div class="label"><span class="dot"></span>Gabès, Tunisia</div>
@@ -19,6 +30,23 @@
 <canvas aria-hidden="true"></canvas>
 </section>
 <section id="projects"><div class="row"><h2>Selected projects<b>.</b></h2><a class="social" aria-label="GitHub profile" href="https://github.com/alaagaidi88">All on GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><p style="margin:-10px 0 32px">Try each project with sample data in your browser. Bookings, orders and support tickets are simulated.</p><div class="grid"></div></section>
+<section id="experience"><div class="row"><h2>Internships<b>.</b></h2></div><div class="history">
+<article><span class="label">July 2026 · Gabès, Tunisia</span><h3>Telecommunications Intern</h3><em>Tunisie Telecom · Gabès Regional Directorate</em><p>I helped diagnose a fiber-optic fault under supervision and checked the link after repair. I also built a PHP portal to track network faults from the first customer report through technician assignment and resolution.</p></article>
+<article><span class="label">June 2025 · Gabès, Tunisia</span><h3>IT Intern</h3><em>Société des Ciments de Gabès · SECIL Group</em><p>I helped troubleshoot PCs and printers, used internal software to track deliveries and updated records in Excel. I also assisted with web filtering and network access management.</p></article>
+</div></section>
+<section id="certifications"><div class="row"><h2>Certifications &amp; training<b>.</b></h2></div>
+<div class="record"><strong>Scrum Fundamentals Certified</strong><p>SCRUMstudy</p><small>May 2026</small></div>
+<div class="record"><strong>Business Analysis Fundamentals Certified</strong><p>BALearning</p><small>May 2026</small></div>
+<div class="record"><strong>First aid training</strong><p>Tunisian Red Crescent</p><small>Dec 2025</small></div>
+<div class="record"><strong>Leadership Development Experience</strong><p>AIESEC · Global Volunteer</p><small>Sep 2025</small></div>
+<div class="record"><strong>Certificate of Appreciation</strong><p>AIESEC Tacapes × IMSET</p><small>Jan 2025</small></div>
+<div class="record"><strong>Microsoft Excel training</strong><p>CPJG Gabès · Participation</p><small>Jul 2023</small></div>
+<div class="record"><strong>Build Your Digital Income</strong><p>Elite Team · Masterclass completed with distinction</p><small></small></div>
+<div class="record"><strong>Software testing</strong><p>ISIMG · ISTQB preparation course</p></div><div class="record"><strong>English teaching certificate</strong><p>AIESEC · Global Volunteer in Turkey</p></div>
+<div class="record"><strong>English B2 certificate</strong><p>Institut Bourguiba des Langues Vivantes</p><small>Jun 2023</small></div>
+<div class="record"><strong>French TCF · B2</strong><p>Alliance Française de Gabès · Provisional result, 419 points</p><small>Dec 2023</small></div>
+<div class="record"><strong>Turkish language course</strong><p>CPJG Gabès · AIESEC</p><small>Aug 2022</small></div>
+</section>
 <section id="skills"><div class="row"><h2>Technical skills<b>.</b></h2></div></section>
 <section id="contact"><h2>Let’s work together<b>.</b></h2><p>Interested in my work or have a project in mind? Reach out on LinkedIn.</p><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/alaa-gaidi-859b97318/">LinkedIn ↗</a><a class="btn" href="https://github.com/alaagaidi88">GitHub ↗</a></div></section>
 </main><footer>© 2026 Alaa Gaidi<a href="#top">Back to top ↑</a></footer>
